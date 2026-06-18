@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Pushbullet OAuth Test</title>
+</head>
+<body>
+  <h1>Pushbullet OAuth Test</h1>
+  <button id="loginBtn">Login with Pushbullet</button>
+
+  <script>
+    const CLIENT_ID = "PUT_YOUR_CLIENT_ID_HERE";
+    const REDIRECT_URI =
+      "https://rizzlord.netlify.app/callback.html";
+
+    document.getElementById("loginBtn")
+      .addEventListener("click", () => {
+        const authUrl =
+          "https://www.pushbullet.com/authorize" +
+          "?client_id=" + encodeURIComponent(CLIENT_ID) +
+          "&redirect_uri=" + encodeURIComponent(REDIRECT_URI) +
+          "&response_type=token";
+
+        window.location.href = authUrl;
+      });
+  </script>
+</body>
+</html>
